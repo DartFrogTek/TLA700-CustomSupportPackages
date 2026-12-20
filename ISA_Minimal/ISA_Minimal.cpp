@@ -35,7 +35,7 @@ const char *modeinfo_names[MODEINFO_MAX] = {
 // Define groups - simplified version with only 3 groups
 const struct groupinfo groupinfo[] = { 
     { "ISA_Control", 0, 0, 0, 0, 0x000007FF, 0 },  // ISA control signals (11 signals)
-    { "ISA_Addr", 0, 0, 0, 0, 0x0000FFFF, 0 },     // Address lines (16 bits)
+    { "ISA_Address", 0, 0, 0, 0, 0x0000FFFF, 0 },     // Address lines (16 bits)
     { "ISA_Data", 0, 0, 0, 0, 0x000000FF, 0 },     // Data lines (8 bits)
     { "Traffic", 0, 0, 2, 1, 0x80, sizeof("Traffic")-1 } 
 };

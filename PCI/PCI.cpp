@@ -26,10 +26,10 @@ const int bustable[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 
 // Define groups
 const struct groupinfo groupinfo[] = { 
-    { "PCI", 0, 0, 0, 0, 0xFFFFFF, 0 },        // All PCI signals
+    { "PCI", 0, 0, 0, 0, 0xFFFF, 0 },        // PCI control signals
     { "PCISig", 0, 0, 0, 0, 0xFFFF, 0 },       // PCI control signals
-    { "PCIAD", 0, 0, 0, 0, 0xFF0000, 0 },      // PCI address/data signals
-    { "PCIInt", 0, 0, 0, 0, 0x3C00, 0 },       // PCI interrupt signals
+    { "PCIAD", 0, 0, 0, 0, 0xFFFF, 0 },      // PCI address/data signals
+    { "PCIInt", 0, 0, 0, 0, 0x000F, 0 },       // PCI interrupt signals
     { "Traffic", 0, 0, 2, 1, 0x80, sizeof("Traffic")-1 } 
 };
 
@@ -142,11 +142,6 @@ static uint8_t extract_byte_enables(uint32_t value)
     return (value & PCI_C_BE) >> 16;
 }
 
-// Extract address/data from AD signals
-static uint32_t extract_ad(uint32_t value)
-{
-    return (value & PCI_AD) >> 22;
-}
 
 // Check if a signal transition occurred (rising edge)
 static bool signal_rose(uint32_t current, uint32_t previous, uint32_t signal_mask)
@@ -378,6 +373,7 @@ struct sequence *ParseSeq(struct pctx *pctx, int initseq)
         for (int seq = firstseq; seq <= lastseq; seq++)
         {
             uint32_t signals = pctx->func.LAGroupValue(pctx->lactx, seq, 0);
+            uint32_t ad = pctx->func.LAGroupValue(pctx->lactx, seq, 2);
             bool clock_edge = signal_rose(signals, previous_signals, PCI_CLK);
             
             LogDebug(pctx, 9, "Seq %d: Signals=0x%08X State=%d", seq, signals, current_state);
@@ -436,7 +432,7 @@ struct sequence *ParseSeq(struct pctx *pctx, int initseq)
                             memset(&PCIData, 0, sizeof(PCIData));
                             PCIData.sequence_start = seq;
                             PCIData.command = extract_command(signals);
-                            PCIData.address = extract_ad(signals) << 2; // Lower 2 bits always 0
+                            PCIData.address = ad; // Full physical AD[31:0]
                             
                             // Check for dual address cycle (64-bit address)
                             if (PCIData.command == PCI_CMD_DUAL_ADDR_CYCLE)
@@ -460,15 +456,15 @@ struct sequence *ParseSeq(struct pctx *pctx, int initseq)
                                 {
                                     // Type 0 configuration
                                     PCIData.is_type1_config = false;
-                                    PCIData.device_num = (extract_ad(signals) >> 11) & 0x1F; // AD[15:11]
-                                    PCIData.function_num = (extract_ad(signals) >> 8) & 0x7; // AD[10:8]
+                                    PCIData.device_num = (ad >> 11) & 0x1F; // AD[15:11]
+                                    PCIData.function_num = (ad >> 8) & 0x7; // AD[10:8]
                                 }
                                 else
                                 {
                                     // Type 1 configuration
                                     PCIData.is_type1_config = true;
-                                    PCIData.device_num = (extract_ad(signals) >> 11) & 0x1F; // AD[15:11]
-                                    PCIData.function_num = (extract_ad(signals) >> 8) & 0x7; // AD[10:8]
+                                    PCIData.device_num = (ad >> 11) & 0x1F; // AD[15:11]
+                                    PCIData.function_num = (ad >> 8) & 0x7; // AD[10:8]
                                 }
                             }
                             
@@ -526,7 +522,7 @@ struct sequence *ParseSeq(struct pctx *pctx, int initseq)
                             memset(&PCIData, 0, sizeof(PCIData));
                             PCIData.sequence_start = seq;
                             PCIData.command = extract_command(signals);
-                            PCIData.address = extract_ad(signals) << 2; // Lower 2 bits always 0
+                            PCIData.address = ad; // Full physical AD[31:0]
                             
                             LogDebug(pctx, 1, "Starting transaction from bus parking: CMD=%s, Addr=0x%08X", 
                                     get_command_string(PCIData.command), (uint32_t)PCIData.address);
@@ -561,7 +557,7 @@ struct sequence *ParseSeq(struct pctx *pctx, int initseq)
                                 {
                                     // Target ready, data phase can complete
                                     PCIData.byte_enables[PCIData.data_phase_count] = extract_byte_enables(signals);
-                                    PCIData.data[PCIData.data_phase_count] = extract_ad(signals);
+                                    PCIData.data[PCIData.data_phase_count] = ad;
                                     PCIData.data_phase_count++;
                                     
                                     LogDebug(pctx, 2, "Data phase %d: Data=0x%08X, BE=0x%X", 
@@ -594,7 +590,7 @@ struct sequence *ParseSeq(struct pctx *pctx, int initseq)
                     case PCI_DUAL_ADDRESS_PHASE:
                         // Second address phase for 64-bit addressing
                         PCIData.is_64bit = true;
-                        PCIData.address |= ((uint64_t)extract_ad(signals) << 34); // Upper 32 bits of address
+                        PCIData.address |= ((uint64_t)ad << 32); // Upper 32 bits of address
                         current_state = PCI_ADDRESS_PHASE;
                         
                         LogDebug(pctx, 1, "Dual address phase: 64-bit address=0x%016llX", PCIData.address);
@@ -606,7 +602,7 @@ struct sequence *ParseSeq(struct pctx *pctx, int initseq)
                         {
                             // Both TRDY# and IRDY# asserted, data transfer
                             PCIData.byte_enables[PCIData.data_phase_count] = extract_byte_enables(signals);
-                            PCIData.data[PCIData.data_phase_count] = extract_ad(signals);
+                            PCIData.data[PCIData.data_phase_count] = ad;
                             PCIData.data_phase_count++;
                             
                             LogDebug(pctx, 2, "Data phase %d: Data=0x%08X, BE=0x%X", 

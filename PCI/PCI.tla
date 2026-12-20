@@ -170,115 +170,209 @@ CapRoot "Root" "$$" {
 		}
 		CjmChannelInfo "CiChannelInfo" "$$" {
 			CjmChannelArray "CiChannels" "$$" {
-				CjmChannel "A0_0" "$PCI_CLK$" {
+				CjmChannel "CK0" "$PCI_CLK$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_1" "$PCI_RST$" {
+				CjmChannel "A3_7" "$PCI_C_BE2$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_2" "$PCI_FRAME$" {
+				CjmChannel "A1_7" "$PCI_AD17$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_3" "$PCI_IRDY$" {
+				CjmChannel "A3_6" "$PCI_AD16$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_4" "$PCI_TRDY$" {
+				CjmChannel "A1_6" "$PCI_AD18$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_5" "$PCI_STOP$" {
+				CjmChannel "A3_5" "$PCI_AD19$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_6" "$PCI_DEVSEL$" {
+				CjmChannel "A1_5" "$PCI_AD21$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_7" "$PCI_PAR$" {
+				CjmChannel "A3_4" "$PCI_AD20$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_8" "$PCI_PERR$" {
+				CjmChannel "A1_4" "$PCI_AD22$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_9" "$PCI_SERR$" {
+				CjmChannel "A3_3" "$PCI_AD23$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_10" "$PCI_INTA$" {
+				CjmChannel "A1_3" "$PCI_C_BE3$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_11" "$PCI_INTB$" {
+				CjmChannel "A3_2" "$PCI_IDSEL$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_12" "$PCI_INTC$" {
+				CjmChannel "A1_2" "$PCI_AD24$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_13" "$PCI_INTD$" {
+				CjmChannel "A3_1" "$PCI_AD25$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_14" "$PCI_GNT$" {
+				CjmChannel "A1_1" "$PCI_AD27$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_15" "$PCI_REQ$" {
+				CjmChannel "A3_0" "$PCI_AD26$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_16" "$PCI_RESERVED$" {
+				CjmChannel "A1_0" "$PCI_AD28$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_17" "$PCI_C_BE0$" {
+				CjmChannel "A2_7" "$PCI_AD29$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_18" "$PCI_C_BE1$" {
+				CjmChannel "A0_7" "$PCI_AD31$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_19" "$PCI_C_BE2$" {
+				CjmChannel "A2_6" "$PCI_AD30$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_20" "$PCI_C_BE3$" {
+				CjmChannel "A0_6" "$PCI_PME$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_21" "$PCI_IDSEL$" {
+				CjmChannel "A2_5" "$PCI_REQ$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_22" "$PCI_LOCK$" {
+				CjmChannel "A0_5" "$PCI_GNT$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_23" "$PCI_AD0$" {
+				CjmChannel "A2_4" "$PCI_RST$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_24" "$PCI_AD1$" {
+				CjmChannel "A0_4" "$PCI_INTD$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_25" "$PCI_AD2$" {
+				CjmChannel "A2_3" "$PCI_INTB$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_26" "$PCI_AD3$" {
+				CjmChannel "A0_3" "$PCI_INTC$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_27" "$PCI_AD4$" {
+				CjmChannel "A2_2" "$PCI_INTA$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_28" "$PCI_AD5$" {
+				CjmChannel "A0_2" "$PCI_TDO$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_29" "$PCI_AD6$" {
+				CjmChannel "A2_1" "$PCI_TDI$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_30" "$PCI_AD7$" {
+				CjmChannel "A0_1" "$PCI_TMS$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A0_31" "$PCI_AD8$" {
+				CjmChannel "A2_0" "$PCI_TCK$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_0" "$PCI_AD9$" {
+				CjmChannel "A0_0" "$PCI_TRST$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_1" "$PCI_AD10$" {
+				CjmChannel "C3_7" "$PCI_FRAME$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_2" "$PCI_AD11$" {
+				CjmChannel "C1_7" "$PCI_IRDY$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_3" "$PCI_AD12$" {
+				CjmChannel "C3_6" "$PCI_TRDY$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_4" "$PCI_AD13$" {
+				CjmChannel "C1_6" "$PCI_DEVSEL$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_5" "$PCI_AD14$" {
+				CjmChannel "C3_5" "$PCI_STOP$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_6" "$PCI_AD15$" {
+				CjmChannel "C1_5" "$PCI_LOCK$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_7" "$PCI_AD16$" {
+				CjmChannel "C3_4" "$PCI_PERR$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_8" "$PCI_AD17$" {
+				CjmChannel "C1_4" "$PCI_SERR$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_9" "$PCI_AD18$" {
+				CjmChannel "C3_3" "$PCI_PAR$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_10" "$PCI_AD19$" {
+				CjmChannel "C1_3" "$PCI_AD15$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_11" "$PCI_AD20$" {
+				CjmChannel "C3_2" "$PCI_C_BE1$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_12" "$PCI_AD21$" {
+				CjmChannel "C1_2" "$PCI_AD14$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_13" "$PCI_AD22$" {
+				CjmChannel "C3_1" "$PCI_AD13$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_14" "$PCI_AD23$" {
+				CjmChannel "C1_1" "$PCI_AD11$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_15" "$PCI_AD24$" {
+				CjmChannel "C3_0" "$PCI_AD12$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_16" "$PCI_AD25$" {
+				CjmChannel "C1_0" "$PCI_AD10$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_17" "$PCI_AD26$" {
+				CjmChannel "C2_7" "$PCI_AD9$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_18" "$PCI_AD27$" {
+				CjmChannel "C0_7" "$PCI_C_BE0$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_19" "$PCI_AD28$" {
+				CjmChannel "C2_6" "$PCI_AD8$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_20" "$PCI_AD29$" {
+				CjmChannel "C0_6" "$PCI_AD7$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_21" "$PCI_AD30$" {
+				CjmChannel "C2_5" "$PCI_AD6$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A1_22" "$PCI_AD31$" {
+				CjmChannel "C0_5" "$PCI_AD4$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C2_4" "$PCI_AD5$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C0_4" "$PCI_AD3$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C2_3" "$PCI_AD2$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C0_3" "$PCI_AD0$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C2_2" "$PCI_AD1$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C0_2" "$PCI_REQ64$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C2_1" "$PCI_ACK64$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+			}
+			CjmProbeSet "jmProbeSet" "$$" {
+				CjmProbe "A3A2" "$$" {
+					CafcLongLongCell "jmProbeDataThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
+					CafcLongLongCell "jmProbeClockThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
+				}
+				CjmProbe "A1A0" "$$" {
+					CafcLongLongCell "jmProbeDataThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
+					CafcLongLongCell "jmProbeClockThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
+				}
+				CjmProbe "C3C2" "$$" {
+					CafcLongLongCell "jmProbeDataThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
+					CafcLongLongCell "jmProbeClockThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
+				}
+				CjmProbe "C1C0" "$$" {
+					CafcLongLongCell "jmProbeDataThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
+					CafcLongLongCell "jmProbeClockThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
 				}
 			}
 			CjmUserGroups "jmUserGroups" "$$" {
@@ -289,7 +383,7 @@ CapRoot "Root" "$$" {
 					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
 					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
 					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
-					CafcStringCell "ClaGroupDefinition" "$$" = { "PCI_CLK,PCI_RST,PCI_FRAME,PCI_IRDY,PCI_TRDY,PCI_STOP,PCI_DEVSEL,PCI_PAR,PCI_PERR,PCI_SERR,PCI_INTA,PCI_INTB,PCI_INTC,PCI_INTD,PCI_GNT,PCI_REQ,PCI_RESERVED,PCI_C_BE0,PCI_C_BE1,PCI_C_BE2,PCI_C_BE3,PCI_IDSEL,PCI_LOCK,PCI_AD0,PCI_AD1,PCI_AD2,PCI_AD3,PCI_AD4,PCI_AD5,PCI_AD6,PCI_AD7,PCI_AD8,PCI_AD9,PCI_AD10,PCI_AD11,PCI_AD12,PCI_AD13,PCI_AD14,PCI_AD15,PCI_AD16,PCI_AD17,PCI_AD18,PCI_AD19,PCI_AD20,PCI_AD21,PCI_AD22,PCI_AD23,PCI_AD24,PCI_AD25,PCI_AD26,PCI_AD27,PCI_AD28,PCI_AD29,PCI_AD30,PCI_AD31"  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "PCI_LOCK PCI_IDSEL PCI_C_BE3 PCI_C_BE2 PCI_C_BE1 PCI_C_BE0 PCI_REQ PCI_GNT PCI_INTD PCI_INTC PCI_INTB PCI_INTA PCI_SERR PCI_PERR PCI_PAR PCI_DEVSEL PCI_STOP PCI_TRDY PCI_IRDY PCI_FRAME PCI_RST PCI_CLK"  }
 				}
 				CjmChannelGroup "UserGrp" "$PCISig$" {
 					CafcStringCell "UserName" "$$" = { "PCISig"  }
@@ -298,16 +392,7 @@ CapRoot "Root" "$$" {
 					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
 					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
 					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
-					CafcStringCell "ClaGroupDefinition" "$$" = { "PCI_CLK,PCI_RST,PCI_FRAME,PCI_IRDY,PCI_TRDY,PCI_STOP,PCI_DEVSEL,PCI_PAR,PCI_PERR,PCI_SERR,PCI_INTA,PCI_INTB,PCI_INTC,PCI_INTD,PCI_GNT,PCI_REQ,PCI_RESERVED,PCI_C_BE0,PCI_C_BE1,PCI_C_BE2,PCI_C_BE3,PCI_IDSEL,PCI_LOCK"  }
-				}
-				CjmChannelGroup "UserGrp" "$PCIInt$" {
-					CafcStringCell "UserName" "$$" = { "PCIInt"  }
-					CafcBooleanCell "ClaAMSgenerated" "$$" = { TRUE  }
-					CafcBooleanCell "ClaAMSonOff" "$$" = { TRUE  }
-					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
-					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
-					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
-					CafcStringCell "ClaGroupDefinition" "$$" = { "PCI_INTA,PCI_INTB,PCI_INTC,PCI_INTD"  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "PCI_LOCK PCI_IDSEL PCI_C_BE3 PCI_C_BE2 PCI_C_BE1 PCI_C_BE0 PCI_REQ PCI_GNT PCI_INTD PCI_INTC PCI_INTB PCI_INTA PCI_SERR PCI_PERR PCI_PAR PCI_DEVSEL PCI_STOP PCI_TRDY PCI_IRDY PCI_FRAME PCI_RST PCI_CLK"  }
 				}
 				CjmChannelGroup "UserGrp" "$PCIAD$" {
 					CafcStringCell "UserName" "$$" = { "PCIAD"  }
@@ -316,8 +401,50 @@ CapRoot "Root" "$$" {
 					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
 					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
 					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
-					CafcStringCell "ClaGroupDefinition" "$$" = { "PCI_AD0,PCI_AD1,PCI_AD2,PCI_AD3,PCI_AD4,PCI_AD5,PCI_AD6,PCI_AD7,PCI_AD8,PCI_AD9,PCI_AD10,PCI_AD11,PCI_AD12,PCI_AD13,PCI_AD14,PCI_AD15,PCI_AD16,PCI_AD17,PCI_AD18,PCI_AD19,PCI_AD20,PCI_AD21,PCI_AD22,PCI_AD23,PCI_AD24,PCI_AD25,PCI_AD26,PCI_AD27,PCI_AD28,PCI_AD29,PCI_AD30,PCI_AD31"  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "PCI_AD31 PCI_AD30 PCI_AD29 PCI_AD28 PCI_AD27 PCI_AD26 PCI_AD25 PCI_AD24 PCI_AD23 PCI_AD22 PCI_AD21 PCI_AD20 PCI_AD19 PCI_AD18 PCI_AD17 PCI_AD16 PCI_AD15 PCI_AD14 PCI_AD13 PCI_AD12 PCI_AD11 PCI_AD10 PCI_AD9 PCI_AD8 PCI_AD7 PCI_AD6 PCI_AD5 PCI_AD4 PCI_AD3 PCI_AD2 PCI_AD1 PCI_AD0"  }
 				}
+				CjmChannelGroup "UserGrp" "$PCIInt$" {
+					CafcStringCell "UserName" "$$" = { "PCIInt"  }
+					CafcBooleanCell "ClaAMSgenerated" "$$" = { TRUE  }
+					CafcBooleanCell "ClaAMSonOff" "$$" = { TRUE  }
+					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
+					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
+					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "PCI_INTD PCI_INTC PCI_INTB PCI_INTA"  }
+				}
+				CjmChannelGroup "UserGrp" "$PCI_Aux$" {
+					CafcStringCell "UserName" "$$" = { "PCI_Aux"  }
+					CafcBooleanCell "ClaAMSgenerated" "$$" = { TRUE  }
+					CafcBooleanCell "ClaAMSonOff" "$$" = { TRUE  }
+					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
+					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
+					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "PCI_TRST PCI_TMS PCI_TDO PCI_TDI PCI_TCK PCI_REQ64 PCI_PME PCI_ACK64"  }
+				}
+			}
+		}
+		CjmClock "jmClk" "$$" {
+			CafcByteCell "jmClkMode" "$$" = { 0  0 255 }
+			CafcLongLongCell "jmClkIntRate" "$$" = { 4000 2000 50000000000 1 AFC_FIXED_INCR  }
+			CjmExternalClock "jmClkGPSyncClk" "$$" {
+				CafcByteCell "jmClkGPSyncClkMode" "$$" = { 0  0 255 }
+				CafcCompositeCell "jmClkGPSourceSyncClk" "$$" {
+				}
+				CjmExternalPresets "jmClkGPAdvPresets" "$$" {
+					CafcLongCell "jmClkDefHold" "$$" = { 0  }
+					CafcLongCell "jmClkDefLogin" "$$" = { 1  }
+					CafcLongLongCell "jmClkDefAlignment" "$$" = { 625 -7625 16250 125 AFC_FIXED_INCR  }
+					CjmExternalChannelPresets "jmClkExtChannelPresets" "$$" {
+					}
+					CjmDemuxPresets "jmClkDemuxPresets" "$$" {
+						CafcLongCell "jmClkDemuxVector" "$$" = { 0  }
+						CafcLongCell "jmClkDemuxXfactor" "$$" = { 2  }
+					}
+					CafcLongLongCell "jmClkMaxSyncSpeed" "$$" = { -1 -9223372036854775807 9223372036854775807 1 AFC_FIXED_INCR  }
+				}
+			}
+			CjmStatusTypeManager "jmClkStatusTypeManager" "$$" {
+				CafcByteCell "JmSBMStatusTypeSaveRestore" "$$" = { 3  0 255 }
 			}
 		}
 		CcmSupportedLA "SupportedLA" "$$" {

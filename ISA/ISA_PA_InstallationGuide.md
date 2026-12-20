@@ -1,3 +1,5 @@
+> **Remapped BusAnalyzer candidate:** rebuild the matching DLL and confirm the TLA channel assignments in the GUI before capturing. The setup and decoder changes have not been tested in the TLA application or on hardware. Use timing acquisition (internal clock) so the decoder can see bus clock edges.
+
 # ISA Protocol Analyzer Installation Guide
 
 This document provides detailed instructions for installing and setting up the full 8/16-bit ISA Protocol Analyzer for the TLA700 Logic Analyzer.
@@ -43,42 +45,100 @@ For complete ISA bus analysis, you'll need to connect your logic analyzer probes
 
 #### Connection Diagram
 
-For a typical setup with P6434 logic analyzer probes:
+This setup targets the remapped [DartFrogTek BusAnalyzer](https://github.com/DartFrogTek/BusAnalyzer) board. Use a 136-channel TLA module with standard AMP-numbered P6434 probes. Connect P0 to A, P1 to C, and P2 to D. The dedicated capture clock is P0/M5 = CLK:0 (CK0). All signals retain raw active-low polarity.
 
-1. **Pod A0 (Control Signals 1)**:
-   - Channel 0: BCLK (Bus Clock)
-   - Channel 1: ALE (Address Latch Enable)
-   - Channel 2: IOR# (I/O Read)
-   - Channel 3: IOW# (I/O Write)
-   - Channel 4: MEMR# (Memory Read)
-   - Channel 5: MEMW# (Memory Write)
-   - Channel 6: REFRESH# (Memory Refresh)
-   - Channel 7: MASTER# (Bus Master)
+See [BusAnalyzer_Acquisition_Map.csv](BusAnalyzer_Acquisition_Map.csv) for all 88 signals and [BusAnalyzer_Decoder_Groups.csv](BusAnalyzer_Decoder_Groups.csv) for the bit ordering. The table below is the complete signal mapping (ground and unused pins omitted).
 
-2. **Pod A1 (Control Signals 2)**:
-   - Channel 0: SBHE# (System Bus High Enable)
-   - Channel 1: IOCHRDY (I/O Channel Ready)
-   - Channel 2: AEN (Address Enable)
-   - Channel 3: IOCHK# (I/O Channel Check)
-   - Channel 4: RESET (System Reset)
-   - Channel 5: OSC (14.31818 MHz Oscillator)
-
-3. **Pods A2-A4 (Address Bus)**:
-   - Pod A2, Channels 0-7: A0-A7 (Address lines 0-7)
-   - Pod A3, Channels 0-7: A8-A15 (Address lines 8-15)
-   - Pod A4, Channels 0-7: A16-A23 (Address lines 16-23)
-
-4. **Pods A5-A6 (Data Bus)**:
-   - Pod A5, Channels 0-7: D0-D7 (Data lines 0-7)
-   - Pod A6, Channels 0-7: D8-D15 (Data lines 8-15)
-
-5. **Pods A7-A8 (DMA Signals)**:
-   - Pod A7, Channels 0-6: DACK0#-DACK7# (DMA Acknowledge)
-   - Pod A7, Channel 7 & Pod A8, Channels 0-5: DRQ0-DRQ7 (DMA Request)
-   - Pod A8, Channel 6: TC (Terminal Count)
-
-6. **Pods A9-A10 (Interrupt Signals)**:
-   - Channels 0-11: IRQ2-IRQ15 (Interrupt Request lines)
+| Probe | AMP | Net | TLA channel | Decoder label |
+|---|---|---|---|---|
+| P0 | M5 | BCLK | CLK:0 | ISA_BCLK |
+| P0 | M7 | SA15 | A3:7 | ISA_ADDR_15 |
+| P0 | M8 | SA14 | A1:7 | ISA_ADDR_14 |
+| P0 | M9 | DRQ1 | A3:6 | ISA_DRQ1 |
+| P0 | M10 | SA13 | A1:6 | ISA_ADDR_13 |
+| P0 | M11 | REFRESH# | A3:5 | ISA_REFRESH |
+| P0 | M12 | SA12 | A1:5 | ISA_ADDR_12 |
+| P0 | M13 | SA11 | A3:4 | ISA_ADDR_11 |
+| P0 | M14 | IRQ7 | A1:4 | ISA_IRQ7 |
+| P0 | M15 | SA10 | A3:3 | ISA_ADDR_10 |
+| P0 | M16 | IRQ6 | A1:3 | ISA_IRQ6 |
+| P0 | M17 | SA9 | A3:2 | ISA_ADDR_09 |
+| P0 | M18 | IRQ5 | A1:2 | ISA_IRQ5 |
+| P0 | M19 | SA8 | A3:1 | ISA_ADDR_08 |
+| P0 | M20 | IRQ4 | A1:1 | ISA_IRQ4 |
+| P0 | M21 | SA7 | A3:0 | ISA_ADDR_07 |
+| P0 | M22 | IRQ3 | A1:0 | ISA_IRQ3 |
+| P0 | M23 | SA6 | A2:7 | ISA_ADDR_06 |
+| P0 | M24 | DACK2# | A0:7 | ISA_DACK2 |
+| P0 | M25 | SA5 | A2:6 | ISA_ADDR_05 |
+| P0 | M26 | TC | A0:6 | ISA_TC |
+| P0 | M27 | SA4 | A2:5 | ISA_ADDR_04 |
+| P0 | M28 | BALE | A0:5 | ISA_ALE |
+| P0 | M29 | SA3 | A2:4 | ISA_ADDR_03 |
+| P0 | M30 | SA2 | A0:4 | ISA_ADDR_02 |
+| P0 | M31 | OSC | A2:3 | ISA_OSC |
+| P0 | M32 | SA1 | A0:3 | ISA_ADDR_01 |
+| P0 | M33 | MEMCS16# | A2:2 | ISA_MEMCS16 |
+| P0 | M34 | SA0 | A0:2 | ISA_ADDR_00 |
+| P0 | M35 | IOCS16# | A2:1 | ISA_IOCS16 |
+| P0 | M36 | SBHE# | A0:1 | ISA_SBHE |
+| P0 | M37 | LA23 | A2:0 | ISA_ADDR_23 |
+| P0 | M38 | LA22 | A0:0 | ISA_ADDR_22 |
+| P1 | M8 | IOCHCK# | C1:7 | ISA_IOCHK |
+| P1 | M10 | SD7 | C1:6 | ISA_DATA_07 |
+| P1 | M12 | SD6 | C1:5 | ISA_DATA_06 |
+| P1 | M14 | RESETDRV | C1:4 | ISA_RESET |
+| P1 | M16 | SD5 | C1:3 | ISA_DATA_05 |
+| P1 | M18 | IRQ9 | C1:2 | ISA_IRQ9 |
+| P1 | M19 | DRQ2 | C3:1 | ISA_DRQ2 |
+| P1 | M20 | SD4 | C1:1 | ISA_DATA_04 |
+| P1 | M21 | 0WS# | C3:0 | ISA_NOWS |
+| P1 | M22 | SD3 | C1:0 | ISA_DATA_03 |
+| P1 | M23 | SMEMW# | C2:7 | ISA_SMEMW |
+| P1 | M24 | SD2 | C0:7 | ISA_DATA_02 |
+| P1 | M25 | SMEMR# | C2:6 | ISA_SMEMR |
+| P1 | M26 | SD1 | C0:6 | ISA_DATA_01 |
+| P1 | M27 | IOW# | C2:5 | ISA_IOW |
+| P1 | M28 | SD0 | C0:5 | ISA_DATA_00 |
+| P1 | M29 | IOR# | C2:4 | ISA_IOR |
+| P1 | M30 | IOCHRDY | C0:4 | ISA_IOCHRDY |
+| P1 | M31 | DACK3# | C2:3 | ISA_DACK3 |
+| P1 | M32 | AEN | C0:3 | ISA_AEN |
+| P1 | M33 | DRQ3 | C2:2 | ISA_DRQ3 |
+| P1 | M34 | SA18 | C0:2 | ISA_ADDR_18 |
+| P1 | M35 | DACK1# | C2:1 | ISA_DACK1 |
+| P1 | M36 | SA17 | C0:1 | ISA_ADDR_17 |
+| P1 | M37 | SA19 | C2:0 | ISA_ADDR_19 |
+| P1 | M38 | SA16 | C0:0 | ISA_ADDR_16 |
+| P2 | M7 | SD15 | D3:7 | ISA_DATA_15 |
+| P2 | M9 | SD14 | D3:6 | ISA_DATA_14 |
+| P2 | M11 | MASTER# | D3:5 | ISA_MASTER |
+| P2 | M13 | SD13 | D3:4 | ISA_DATA_13 |
+| P2 | M14 | DRQ7 | D1:4 | ISA_DRQ7 |
+| P2 | M15 | SD12 | D3:3 | ISA_DATA_12 |
+| P2 | M16 | DACK7# | D1:3 | ISA_DACK7 |
+| P2 | M17 | SD11 | D3:2 | ISA_DATA_11 |
+| P2 | M18 | DRQ6 | D1:2 | ISA_DRQ6 |
+| P2 | M19 | SD10 | D3:1 | ISA_DATA_10 |
+| P2 | M20 | DACK6# | D1:1 | ISA_DACK6 |
+| P2 | M21 | SD9 | D3:0 | ISA_DATA_09 |
+| P2 | M22 | DRQ5 | D1:0 | ISA_DRQ5 |
+| P2 | M23 | SD8 | D2:7 | ISA_DATA_08 |
+| P2 | M24 | DACK5# | D0:7 | ISA_DACK5 |
+| P2 | M25 | MEMW# | D2:6 | ISA_MEMW |
+| P2 | M26 | DRQ0 | D0:6 | ISA_DRQ0 |
+| P2 | M27 | MEMR# | D2:5 | ISA_MEMR |
+| P2 | M28 | DACK0# | D0:5 | ISA_DACK0 |
+| P2 | M29 | LA17 | D2:4 | ISA_LA17 |
+| P2 | M30 | IRQ14 | D0:4 | ISA_IRQ14 |
+| P2 | M31 | LA18 | D2:3 | ISA_LA18 |
+| P2 | M32 | IRQ15 | D0:3 | ISA_IRQ15 |
+| P2 | M33 | LA19 | D2:2 | ISA_LA19 |
+| P2 | M34 | IRQ12 | D0:2 | ISA_IRQ12 |
+| P2 | M35 | LA20 | D2:1 | ISA_ADDR_20 |
+| P2 | M36 | IRQ11 | D0:1 | ISA_IRQ11 |
+| P2 | M37 | LA21 | D2:0 | ISA_ADDR_21 |
+| P2 | M38 | IRQ10 | D0:0 | ISA_IRQ10 |
 
 #### ISA Bus Connector Pinout Reference
 
@@ -280,40 +340,7 @@ This package provides comprehensive support for the Industry Standard Architectu
 
 ## Hardware Setup
 
-Connect your logic analyzer probes to the ISA bus signals as follows:
-
-### Control Signals (Pod A0, A1)
-- A0_0: BCLK (Bus Clock)
-- A0_1: ALE (Address Latch Enable)
-- A0_2: IOR# (I/O Read, active low)
-- A0_3: IOW# (I/O Write, active low)
-- A0_4: MEMR# (Memory Read, active low)
-- A0_5: MEMW# (Memory Write, active low)
-- A0_6: REFRESH# (Memory Refresh, active low)
-- A0_7: MASTER# (Bus Master, active low)
-- A1_0: SBHE# (System Bus High Enable, active low)
-- A1_1: IOCHRDY (I/O Channel Ready, active high)
-- A1_2: AEN (Address Enable, active high)
-- A1_3: IOCHK# (I/O Channel Check, active low)
-- A1_4: RESET (System Reset, active high)
-- A1_5: OSC (14.31818 MHz Oscillator)
-
-### Address Bus (Pod A2, A3, A4)
-- A2_0 - A2_7: A0-A7 (Address lines 0-7)
-- A3_0 - A3_7: A8-A15 (Address lines 8-15)
-- A4_0 - A4_7: A16-A23 (Address lines 16-23)
-
-### Data Bus (Pod A5, A6)
-- A5_0 - A5_7: D0-D7 (Data lines 0-7)
-- A6_0 - A6_7: D8-D15 (Data lines 8-15)
-
-### DMA Signals (Pod A7, A8)
-- A7_0 - A7_6: DACK0#-DACK7# (DMA Acknowledge, active low)
-- A7_7, A8_0 - A8_5: DRQ0-DRQ7 (DMA Request, active high)
-- A8_6: TC (Terminal Count, active high)
-
-### Interrupt Signals (Pod A9, A10)
-- A9_0 - A9_7, A10_0 - A10_3: IRQ2-IRQ15 (Interrupt Request lines, active high)
+Use the **Connection Diagram** above. IRQ2 and IRQ9 share ISA B4; only IRQ9 is named in this profile. LA17–LA19, SMEMR#, SMEMW#, IOCS16#, MEMCS16#, and 0WS# are visible in ISA_Aux; the inherited decoder does not interpret all of them.
 
 ## Using the Analyzer
 

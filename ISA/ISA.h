@@ -29,24 +29,23 @@ using namespace std;
 #define ISA_OSC         0x00002000  // Oscillator (14.31818 MHz)
 
 // ISA DMA Signals
-#define ISA_DACK0       0x00010000  // DMA Acknowledge 0 (active low)
-#define ISA_DACK1       0x00020000  // DMA Acknowledge 1 (active low)
-#define ISA_DACK2       0x00040000  // DMA Acknowledge 2 (active low)
-#define ISA_DACK3       0x00080000  // DMA Acknowledge 3 (active low)
-#define ISA_DACK5       0x00100000  // DMA Acknowledge 5 (active low)
-#define ISA_DACK6       0x00200000  // DMA Acknowledge 6 (active low)
-#define ISA_DACK7       0x00400000  // DMA Acknowledge 7 (active low)
-#define ISA_DRQ0        0x00800000  // DMA Request 0 (active high)
-#define ISA_DRQ1        0x01000000  // DMA Request 1 (active high)
-#define ISA_DRQ2        0x02000000  // DMA Request 2 (active high)
-#define ISA_DRQ3        0x04000000  // DMA Request 3 (active high)
-#define ISA_DRQ5        0x08000000  // DMA Request 5 (active high)
-#define ISA_DRQ6        0x10000000  // DMA Request 6 (active high)
-#define ISA_DRQ7        0x20000000  // DMA Request 7 (active high)
-#define ISA_TC          0x40000000  // Terminal Count (active high)
+#define ISA_DACK0       0x00000001  // DMA Acknowledge 0 (active low)
+#define ISA_DACK1       0x00000002  // DMA Acknowledge 1 (active low)
+#define ISA_DACK2       0x00000004  // DMA Acknowledge 2 (active low)
+#define ISA_DACK3       0x00000008  // DMA Acknowledge 3 (active low)
+#define ISA_DACK5       0x00000010  // DMA Acknowledge 5 (active low)
+#define ISA_DACK6       0x00000020  // DMA Acknowledge 6 (active low)
+#define ISA_DACK7       0x00000040  // DMA Acknowledge 7 (active low)
+#define ISA_DRQ0        0x00000080  // DMA Request 0 (active high)
+#define ISA_DRQ1        0x00000100  // DMA Request 1 (active high)
+#define ISA_DRQ2        0x00000200  // DMA Request 2 (active high)
+#define ISA_DRQ3        0x00000400  // DMA Request 3 (active high)
+#define ISA_DRQ5        0x00000800  // DMA Request 5 (active high)
+#define ISA_DRQ6        0x00001000  // DMA Request 6 (active high)
+#define ISA_DRQ7        0x00002000  // DMA Request 7 (active high)
+#define ISA_TC          0x00004000  // Terminal Count (active high)
 
 // ISA IRQ Signals
-#define ISA_IRQ2        0x00000001  // Interrupt Request 2 (active high)
 #define ISA_IRQ3        0x00000002  // Interrupt Request 3 (active high)
 #define ISA_IRQ4        0x00000004  // Interrupt Request 4 (active high)
 #define ISA_IRQ5        0x00000008  // Interrupt Request 5 (active high)
@@ -57,7 +56,7 @@ using namespace std;
 #define ISA_IRQ12       0x00000100  // Interrupt Request 12 (active high)
 #define ISA_IRQ14       0x00000200  // Interrupt Request 14 (active high)
 #define ISA_IRQ15       0x00000400  // Interrupt Request 15 (active high)
-#define ISA_IRQ9        0x00000800  // Interrupt Request 9 (active high)
+#define ISA_IRQ9        0x00000001  // Interrupt Request 9 (active high)
 
 // Address Lines
 #define ISA_ADDR_MASK   0x00FFFFFF  // Up to 24-bit address

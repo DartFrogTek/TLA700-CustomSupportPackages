@@ -117,176 +117,269 @@ CapRoot "Root" "$$" {
 		}
 		CjmChannelInfo "CiChannelInfo" "$$" {
 			CjmChannelArray "CiChannels" "$$" {
-				// ISA Control Signals Group (Group 0)
-				CjmChannel "A0_0" "$ISA_BCLK$" {
-				}
-				CjmChannel "A0_1" "$ISA_ALE$" {
-				}
-				CjmChannel "A0_2" "$ISA_IOR$" {
-				}
-				CjmChannel "A0_3" "$ISA_IOW$" {
-				}
-				CjmChannel "A0_4" "$ISA_MEMR$" {
-				}
-				CjmChannel "A0_5" "$ISA_MEMW$" {
-				}
-				CjmChannel "A0_6" "$ISA_REFRESH$" {
-				}
-				CjmChannel "A0_7" "$ISA_MASTER$" {
-				}
-				CjmChannel "A1_0" "$ISA_SBHE$" {
-				}
-				CjmChannel "A1_1" "$ISA_IOCHRDY$" {
-				}
-				CjmChannel "A1_2" "$ISA_AEN$" {
-				}
-				CjmChannel "A1_3" "$ISA_IOCHK$" {
-				}
-				CjmChannel "A1_4" "$ISA_RESET$" {
-				}
-				CjmChannel "A1_5" "$ISA_OSC$" {
-				}
-				
-				// ISA Address Lines (Group 1) - Ports A2 through A5
-				CjmChannel "A2_0" "$ISA_ADDR_00$" {
-				}
-				CjmChannel "A2_1" "$ISA_ADDR_01$" {
-				}
-				CjmChannel "A2_2" "$ISA_ADDR_02$" {
-				}
-				CjmChannel "A2_3" "$ISA_ADDR_03$" {
-				}
-				CjmChannel "A2_4" "$ISA_ADDR_04$" {
-				}
-				CjmChannel "A2_5" "$ISA_ADDR_05$" {
-				}
-				CjmChannel "A2_6" "$ISA_ADDR_06$" {
-				}
-				CjmChannel "A2_7" "$ISA_ADDR_07$" {
-				}
-				CjmChannel "A3_0" "$ISA_ADDR_08$" {
-				}
-				CjmChannel "A3_1" "$ISA_ADDR_09$" {
-				}
-				CjmChannel "A3_2" "$ISA_ADDR_10$" {
-				}
-				CjmChannel "A3_3" "$ISA_ADDR_11$" {
-				}
-				CjmChannel "A3_4" "$ISA_ADDR_12$" {
-				}
-				CjmChannel "A3_5" "$ISA_ADDR_13$" {
-				}
-				CjmChannel "A3_6" "$ISA_ADDR_14$" {
+				CjmChannel "CK0" "$ISA_BCLK$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
 				CjmChannel "A3_7" "$ISA_ADDR_15$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A4_0" "$ISA_ADDR_16$" {
+				CjmChannel "A1_7" "$ISA_ADDR_14$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A4_1" "$ISA_ADDR_17$" {
+				CjmChannel "A3_6" "$ISA_DRQ1$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A4_2" "$ISA_ADDR_18$" {
+				CjmChannel "A1_6" "$ISA_ADDR_13$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A4_3" "$ISA_ADDR_19$" {
+				CjmChannel "A3_5" "$ISA_REFRESH$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A4_4" "$ISA_ADDR_20$" {
+				CjmChannel "A1_5" "$ISA_ADDR_12$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A4_5" "$ISA_ADDR_21$" {
+				CjmChannel "A3_4" "$ISA_ADDR_11$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A4_6" "$ISA_ADDR_22$" {
+				CjmChannel "A1_4" "$ISA_IRQ7$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A4_7" "$ISA_ADDR_23$" {
+				CjmChannel "A3_3" "$ISA_ADDR_10$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				
-				// ISA Data Lines (Group 2) - Port A5
-				CjmChannel "A5_0" "$ISA_DATA_00$" {
+				CjmChannel "A1_3" "$ISA_IRQ6$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A5_1" "$ISA_DATA_01$" {
+				CjmChannel "A3_2" "$ISA_ADDR_09$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A5_2" "$ISA_DATA_02$" {
+				CjmChannel "A1_2" "$ISA_IRQ5$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A5_3" "$ISA_DATA_03$" {
+				CjmChannel "A3_1" "$ISA_ADDR_08$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A5_4" "$ISA_DATA_04$" {
+				CjmChannel "A1_1" "$ISA_IRQ4$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A5_5" "$ISA_DATA_05$" {
+				CjmChannel "A3_0" "$ISA_ADDR_07$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A5_6" "$ISA_DATA_06$" {
+				CjmChannel "A1_0" "$ISA_IRQ3$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A5_7" "$ISA_DATA_07$" {
+				CjmChannel "A2_7" "$ISA_ADDR_06$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A6_0" "$ISA_DATA_08$" {
+				CjmChannel "A0_7" "$ISA_DACK2$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A6_1" "$ISA_DATA_09$" {
+				CjmChannel "A2_6" "$ISA_ADDR_05$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A6_2" "$ISA_DATA_10$" {
+				CjmChannel "A0_6" "$ISA_TC$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A6_3" "$ISA_DATA_11$" {
+				CjmChannel "A2_5" "$ISA_ADDR_04$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A6_4" "$ISA_DATA_12$" {
+				CjmChannel "A0_5" "$ISA_ALE$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A6_5" "$ISA_DATA_13$" {
+				CjmChannel "A2_4" "$ISA_ADDR_03$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A6_6" "$ISA_DATA_14$" {
+				CjmChannel "A0_4" "$ISA_ADDR_02$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A6_7" "$ISA_DATA_15$" {
+				CjmChannel "A2_3" "$ISA_OSC$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				
-				// ISA DMA Signals (Group 3) - Ports A7, A8
-				CjmChannel "A7_0" "$ISA_DACK0$" {
+				CjmChannel "A0_3" "$ISA_ADDR_01$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A7_1" "$ISA_DACK1$" {
+				CjmChannel "A2_2" "$ISA_MEMCS16$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A7_2" "$ISA_DACK2$" {
+				CjmChannel "A0_2" "$ISA_ADDR_00$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A7_3" "$ISA_DACK3$" {
+				CjmChannel "A2_1" "$ISA_IOCS16$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A7_4" "$ISA_DACK5$" {
+				CjmChannel "A0_1" "$ISA_SBHE$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A7_5" "$ISA_DACK6$" {
+				CjmChannel "A2_0" "$ISA_ADDR_23$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A7_6" "$ISA_DACK7$" {
+				CjmChannel "A0_0" "$ISA_ADDR_22$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A7_7" "$ISA_DRQ0$" {
+				CjmChannel "C1_7" "$ISA_IOCHK$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A8_0" "$ISA_DRQ1$" {
+				CjmChannel "C1_6" "$ISA_DATA_07$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A8_1" "$ISA_DRQ2$" {
+				CjmChannel "C1_5" "$ISA_DATA_06$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A8_2" "$ISA_DRQ3$" {
+				CjmChannel "C1_4" "$ISA_RESET$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A8_3" "$ISA_DRQ5$" {
+				CjmChannel "C1_3" "$ISA_DATA_05$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A8_4" "$ISA_DRQ6$" {
+				CjmChannel "C1_2" "$ISA_IRQ9$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A8_5" "$ISA_DRQ7$" {
+				CjmChannel "C3_1" "$ISA_DRQ2$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A8_6" "$ISA_TC$" {
+				CjmChannel "C1_1" "$ISA_DATA_04$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				
-				// ISA IRQ Signals (Group 4) - Port A9
-				CjmChannel "A9_0" "$ISA_IRQ2$" {
+				CjmChannel "C3_0" "$ISA_NOWS$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A9_1" "$ISA_IRQ3$" {
+				CjmChannel "C1_0" "$ISA_DATA_03$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A9_2" "$ISA_IRQ4$" {
+				CjmChannel "C2_7" "$ISA_SMEMW$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A9_3" "$ISA_IRQ5$" {
+				CjmChannel "C0_7" "$ISA_DATA_02$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A9_4" "$ISA_IRQ6$" {
+				CjmChannel "C2_6" "$ISA_SMEMR$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A9_5" "$ISA_IRQ7$" {
+				CjmChannel "C0_6" "$ISA_DATA_01$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A9_6" "$ISA_IRQ10$" {
+				CjmChannel "C2_5" "$ISA_IOW$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A9_7" "$ISA_IRQ11$" {
+				CjmChannel "C0_5" "$ISA_DATA_00$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A10_0" "$ISA_IRQ12$" {
+				CjmChannel "C2_4" "$ISA_IOR$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A10_1" "$ISA_IRQ14$" {
+				CjmChannel "C0_4" "$ISA_IOCHRDY$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A10_2" "$ISA_IRQ15$" {
+				CjmChannel "C2_3" "$ISA_DACK3$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
-				CjmChannel "A10_3" "$ISA_IRQ9$" {
+				CjmChannel "C0_3" "$ISA_AEN$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C2_2" "$ISA_DRQ3$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C0_2" "$ISA_ADDR_18$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C2_1" "$ISA_DACK1$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C0_1" "$ISA_ADDR_17$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C2_0" "$ISA_ADDR_19$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "C0_0" "$ISA_ADDR_16$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D3_7" "$ISA_DATA_15$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D3_6" "$ISA_DATA_14$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D3_5" "$ISA_MASTER$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D3_4" "$ISA_DATA_13$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D1_4" "$ISA_DRQ7$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D3_3" "$ISA_DATA_12$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D1_3" "$ISA_DACK7$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D3_2" "$ISA_DATA_11$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D1_2" "$ISA_DRQ6$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D3_1" "$ISA_DATA_10$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D1_1" "$ISA_DACK6$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D3_0" "$ISA_DATA_09$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D1_0" "$ISA_DRQ5$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D2_7" "$ISA_DATA_08$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D0_7" "$ISA_DACK5$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D2_6" "$ISA_MEMW$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D0_6" "$ISA_DRQ0$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D2_5" "$ISA_MEMR$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D0_5" "$ISA_DACK0$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D2_4" "$ISA_LA17$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D0_4" "$ISA_IRQ14$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D2_3" "$ISA_LA18$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D0_3" "$ISA_IRQ15$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D2_2" "$ISA_LA19$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D0_2" "$ISA_IRQ12$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D2_1" "$ISA_ADDR_20$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D0_1" "$ISA_IRQ11$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D2_0" "$ISA_ADDR_21$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
+				}
+				CjmChannel "D0_0" "$ISA_IRQ10$" {
+					CafcBooleanCell "ClaChannelInversion" "$$" = { FALSE  }
 				}
 			}
 			CjmProbeSet "jmProbeSet" "$$" {
@@ -298,15 +391,19 @@ CapRoot "Root" "$$" {
 					CafcLongLongCell "jmProbeDataThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
 					CafcLongLongCell "jmProbeClockThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
 				}
-				CjmProbe "A5A4" "$$" {
+				CjmProbe "C3C2" "$$" {
 					CafcLongLongCell "jmProbeDataThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
 					CafcLongLongCell "jmProbeClockThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
 				}
-				CjmProbe "A7A6" "$$" {
+				CjmProbe "C1C0" "$$" {
 					CafcLongLongCell "jmProbeDataThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
 					CafcLongLongCell "jmProbeClockThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
 				}
-				CjmProbe "A9A8" "$$" {
+				CjmProbe "D3D2" "$$" {
+					CafcLongLongCell "jmProbeDataThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
+					CafcLongLongCell "jmProbeClockThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
+				}
+				CjmProbe "D1D0" "$$" {
 					CafcLongLongCell "jmProbeDataThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
 					CafcLongLongCell "jmProbeClockThreshold" "$$" = { 1500000000000 -2000000000000 4500000000000 5000000000 AFC_FIXED_INCR  }
 				}
@@ -319,7 +416,7 @@ CapRoot "Root" "$$" {
 					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
 					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
 					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
-					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_BCLK,ISA_ALE,ISA_IOR,ISA_IOW,ISA_MEMR,ISA_MEMW,ISA_REFRESH,ISA_MASTER,ISA_SBHE,ISA_IOCHRDY,ISA_AEN,ISA_IOCHK,ISA_RESET,ISA_OSC"  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_OSC ISA_RESET ISA_IOCHK ISA_AEN ISA_IOCHRDY ISA_SBHE ISA_MASTER ISA_REFRESH ISA_MEMW ISA_MEMR ISA_IOW ISA_IOR ISA_ALE ISA_BCLK"  }
 				}
 				CjmChannelGroup "UserGrp" "$ISA_Address$" {
 					CafcStringCell "UserName" "$$" = { "ISA_Address"  }
@@ -328,7 +425,7 @@ CapRoot "Root" "$$" {
 					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
 					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
 					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
-					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_ADDR_00,ISA_ADDR_01,ISA_ADDR_02,ISA_ADDR_03,ISA_ADDR_04,ISA_ADDR_05,ISA_ADDR_06,ISA_ADDR_07,ISA_ADDR_08,ISA_ADDR_09,ISA_ADDR_10,ISA_ADDR_11,ISA_ADDR_12,ISA_ADDR_13,ISA_ADDR_14,ISA_ADDR_15,ISA_ADDR_16,ISA_ADDR_17,ISA_ADDR_18,ISA_ADDR_19,ISA_ADDR_20,ISA_ADDR_21,ISA_ADDR_22,ISA_ADDR_23"  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_ADDR_23 ISA_ADDR_22 ISA_ADDR_21 ISA_ADDR_20 ISA_ADDR_19 ISA_ADDR_18 ISA_ADDR_17 ISA_ADDR_16 ISA_ADDR_15 ISA_ADDR_14 ISA_ADDR_13 ISA_ADDR_12 ISA_ADDR_11 ISA_ADDR_10 ISA_ADDR_09 ISA_ADDR_08 ISA_ADDR_07 ISA_ADDR_06 ISA_ADDR_05 ISA_ADDR_04 ISA_ADDR_03 ISA_ADDR_02 ISA_ADDR_01 ISA_ADDR_00"  }
 				}
 				CjmChannelGroup "UserGrp" "$ISA_Data$" {
 					CafcStringCell "UserName" "$$" = { "ISA_Data"  }
@@ -337,7 +434,7 @@ CapRoot "Root" "$$" {
 					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
 					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
 					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
-					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_DATA_00,ISA_DATA_01,ISA_DATA_02,ISA_DATA_03,ISA_DATA_04,ISA_DATA_05,ISA_DATA_06,ISA_DATA_07,ISA_DATA_08,ISA_DATA_09,ISA_DATA_10,ISA_DATA_11,ISA_DATA_12,ISA_DATA_13,ISA_DATA_14,ISA_DATA_15"  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_DATA_15 ISA_DATA_14 ISA_DATA_13 ISA_DATA_12 ISA_DATA_11 ISA_DATA_10 ISA_DATA_09 ISA_DATA_08 ISA_DATA_07 ISA_DATA_06 ISA_DATA_05 ISA_DATA_04 ISA_DATA_03 ISA_DATA_02 ISA_DATA_01 ISA_DATA_00"  }
 				}
 				CjmChannelGroup "UserGrp" "$ISA_DMA$" {
 					CafcStringCell "UserName" "$$" = { "ISA_DMA"  }
@@ -346,7 +443,7 @@ CapRoot "Root" "$$" {
 					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
 					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
 					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
-					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_DACK0,ISA_DACK1,ISA_DACK2,ISA_DACK3,ISA_DACK5,ISA_DACK6,ISA_DACK7,ISA_DRQ0,ISA_DRQ1,ISA_DRQ2,ISA_DRQ3,ISA_DRQ5,ISA_DRQ6,ISA_DRQ7,ISA_TC"  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_TC ISA_DRQ7 ISA_DRQ6 ISA_DRQ5 ISA_DRQ3 ISA_DRQ2 ISA_DRQ1 ISA_DRQ0 ISA_DACK7 ISA_DACK6 ISA_DACK5 ISA_DACK3 ISA_DACK2 ISA_DACK1 ISA_DACK0"  }
 				}
 				CjmChannelGroup "UserGrp" "$ISA_IRQ$" {
 					CafcStringCell "UserName" "$$" = { "ISA_IRQ"  }
@@ -355,16 +452,16 @@ CapRoot "Root" "$$" {
 					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
 					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
 					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
-					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_IRQ2,ISA_IRQ3,ISA_IRQ4,ISA_IRQ5,ISA_IRQ6,ISA_IRQ7,ISA_IRQ10,ISA_IRQ11,ISA_IRQ12,ISA_IRQ14,ISA_IRQ15,ISA_IRQ9"  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_IRQ15 ISA_IRQ14 ISA_IRQ12 ISA_IRQ11 ISA_IRQ10 ISA_IRQ7 ISA_IRQ6 ISA_IRQ5 ISA_IRQ4 ISA_IRQ3 ISA_IRQ9"  }
 				}
-				CjmChannelGroup "UserGrp" "$ISA_All$" {
-					CafcStringCell "UserName" "$$" = { "ISA_All"  }
+				CjmChannelGroup "UserGrp" "$ISA_Aux$" {
+					CafcStringCell "UserName" "$$" = { "ISA_Aux"  }
 					CafcBooleanCell "ClaAMSgenerated" "$$" = { TRUE  }
 					CafcBooleanCell "ClaAMSonOff" "$$" = { TRUE  }
 					CafcByteCell "ClaAMSradix" "$$" = { 0  0 255 }
 					CafcStringCell "ClaAMSsymFileName" "$$" = { ""  }
 					CafcBooleanCell "ClaAppGenerated" "$$" = { FALSE  }
-					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_BCLK,ISA_ALE,ISA_IOR,ISA_IOW,ISA_MEMR,ISA_MEMW,ISA_REFRESH,ISA_MASTER,ISA_SBHE,ISA_IOCHRDY,ISA_AEN,ISA_IOCHK,ISA_RESET,ISA_OSC,ISA_ADDR_00,ISA_ADDR_01,ISA_ADDR_02,ISA_ADDR_03,ISA_ADDR_04,ISA_ADDR_05,ISA_ADDR_06,ISA_ADDR_07,ISA_ADDR_08,ISA_ADDR_09,ISA_ADDR_10,ISA_ADDR_11,ISA_ADDR_12,ISA_ADDR_13,ISA_ADDR_14,ISA_ADDR_15,ISA_ADDR_16,ISA_ADDR_17,ISA_ADDR_18,ISA_ADDR_19,ISA_ADDR_20,ISA_ADDR_21,ISA_ADDR_22,ISA_ADDR_23,ISA_DATA_00,ISA_DATA_01,ISA_DATA_02,ISA_DATA_03,ISA_DATA_04,ISA_DATA_05,ISA_DATA_06,ISA_DATA_07,ISA_DATA_08,ISA_DATA_09,ISA_DATA_10,ISA_DATA_11,ISA_DATA_12,ISA_DATA_13,ISA_DATA_14,ISA_DATA_15,ISA_DACK0,ISA_DACK1,ISA_DACK2,ISA_DACK3,ISA_DACK5,ISA_DACK6,ISA_DACK7,ISA_DRQ0,ISA_DRQ1,ISA_DRQ2,ISA_DRQ3,ISA_DRQ5,ISA_DRQ6,ISA_DRQ7,ISA_TC,ISA_IRQ2,ISA_IRQ3,ISA_IRQ4,ISA_IRQ5,ISA_IRQ6,ISA_IRQ7,ISA_IRQ10,ISA_IRQ11,ISA_IRQ12,ISA_IRQ14,ISA_IRQ15,ISA_IRQ9"  }
+					CafcStringCell "ClaGroupDefinition" "$$" = { "ISA_SMEMW ISA_SMEMR ISA_NOWS ISA_MEMCS16 ISA_LA19 ISA_LA18 ISA_LA17 ISA_IOCS16"  }
 				}
 			}
 		}
@@ -413,7 +510,7 @@ CapRoot "Root" "$$" {
 		}
 		CjmClock "jmClk" "$$" {
 			CafcByteCell "jmClkMode" "$$" = { 0  0 255 }
-			CafcLongLongCell "jmClkIntRate" "$$" = { 8000000 2000 50000000000 1 AFC_FIXED_INCR  }
+			CafcLongLongCell "jmClkIntRate" "$$" = { 8000 2000 50000000000 1 AFC_FIXED_INCR  }
 			CjmExternalClock "jmClkGPSyncClk" "$$" {
 				CafcByteCell "jmClkGPSyncClkMode" "$$" = { 0  0 255 }
 				CafcCompositeCell "jmClkGPSourceSyncClk" "$$" {

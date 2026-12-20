@@ -28,10 +28,10 @@ const int bustable[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 // Define groups (match the number of groups to the channel definitions in ISA.tla)
 const struct groupinfo groupinfo[] = { 
     { "ISA_Control", 0, 0, 0, 0, 0x00003FFF, 0 },  // ISA control signals
-    { "ISA_Addr", 0, 0, 0, 0, (unsigned short)ISA_ADDR_MASK, 0 },  // Address lines
+    { "ISA_Address", 0, 0, 0, 0, (unsigned short)ISA_ADDR_MASK, 0 },  // Address lines
     { "ISA_Data", 0, 0, 0, 0, (unsigned short)ISA_DATA_MASK, 0 },  // Data lines
-    { "ISA_DMA", 0, 0, 0, 0, (unsigned short)0x7FFFFFFF, 0 },      // DMA signals
-    { "ISA_IRQ", 0, 0, 0, 0, 0x00000FFF, 0 },      // IRQ signals
+    { "ISA_DMA", 0, 0, 0, 0, 0x7FFF, 0 },      // DMA signals
+    { "ISA_IRQ", 0, 0, 0, 0, 0x000007FF, 0 },      // IRQ signals
     { "Traffic", 0, 0, 2, 1, 0x80, sizeof("Traffic")-1 } 
 };
 
@@ -186,7 +186,6 @@ static int IdentifyActiveDMAChannel(uint32_t value)
 // Helper function to identify active IRQ line from IRQn signals
 static int IdentifyActiveIRQLine(uint32_t value)
 {
-    if (IsActiveHigh(ISA_IRQ2, value)) return 2;
     if (IsActiveHigh(ISA_IRQ3, value)) return 3;
     if (IsActiveHigh(ISA_IRQ4, value)) return 4;
     if (IsActiveHigh(ISA_IRQ5, value)) return 5;

@@ -27,11 +27,9 @@ using namespace std;
 #define PCI_INTD        0x00002000  // INTD# signal
 #define PCI_GNT         0x00004000  // GNT# signal (Bus Grant)
 #define PCI_REQ         0x00008000  // REQ# signal (Bus Request)
-#define PCI_RESERVED    0x00010000  // Reserved signals
 #define PCI_C_BE        0x000F0000  // C/BE# signals (Command/Byte Enable) - 4 bits
 #define PCI_IDSEL       0x00100000  // IDSEL signal
 #define PCI_LOCK        0x00200000  // LOCK# signal
-#define PCI_AD          0xFFC00000  // AD signals (Address/Data) - 10 bits for simplicity
 
 // PCI Commands (C/BE# during address phase)
 #define PCI_CMD_INTERRUPT_ACK     0x0

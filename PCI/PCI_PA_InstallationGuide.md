@@ -1,3 +1,5 @@
+> **Remapped BusAnalyzer candidate:** rebuild the matching DLL and confirm the TLA channel assignments in the GUI before capturing. The setup and decoder changes have not been tested in the TLA application or on hardware. Use timing acquisition (internal clock) so the decoder can see bus clock edges.
+
 # PCI Protocol Analyzer for TLA700: Installation Guide
 
 ## 1. Introduction to PCI
@@ -252,50 +254,76 @@ To build the PCI Protocol Analyzer DLL, you'll need:
 
 ### 5.1 Connect the Logic Analyzer Probes
 
-The PCI bus requires multiple channels to capture all signals. Connect the TLA probes to the PCI bus according to this mapping:
+This setup targets the remapped [DartFrogTek BusAnalyzer](https://github.com/DartFrogTek/BusAnalyzer) board. Use a 136-channel TLA module with standard AMP-numbered P6434 probes. Connect P0 to A, P1 to C. The dedicated capture clock is P0/M5 = CLK:0 (CK0). All signals retain raw active-low polarity.
 
-1. **Primary PCI Signal Group**:
-   - Channel A0_0: PCI_CLK
-   - Channel A0_1: PCI_RST#
-   - Channel A0_2: PCI_FRAME#
-   - Channel A0_3: PCI_IRDY#
-   - Channel A0_4: PCI_TRDY#
-   - Channel A0_5: PCI_STOP#
-   - Channel A0_6: PCI_DEVSEL#
-   - Channel A0_7: PCI_PAR
-   - Channel A0_8: PCI_PERR#
-   - Channel A0_9: PCI_SERR#
-   - Channel A0_10: PCI_LOCK#
+See [BusAnalyzer_Acquisition_Map.csv](BusAnalyzer_Acquisition_Map.csv) for all 62 signals and [BusAnalyzer_Decoder_Groups.csv](BusAnalyzer_Decoder_Groups.csv) for the bit ordering. The table below is the complete signal mapping (ground and unused pins omitted).
 
-2. **Command/Byte Enable Signals**:
-   - Channel A1_0: PCI_C_BE0#
-   - Channel A1_1: PCI_C_BE1#
-   - Channel A1_2: PCI_C_BE2#
-   - Channel A1_3: PCI_C_BE3#
+| Probe | AMP | Net | TLA channel | Decoder label |
+|---|---|---|---|---|
+| P0 | M5 | CLK | CLK:0 | PCI_CLK |
+| P0 | M7 | CBE2# | A3:7 | PCI_C_BE2 |
+| P0 | M8 | AD17 | A1:7 | PCI_AD17 |
+| P0 | M9 | AD16 | A3:6 | PCI_AD16 |
+| P0 | M10 | AD18 | A1:6 | PCI_AD18 |
+| P0 | M11 | AD19 | A3:5 | PCI_AD19 |
+| P0 | M12 | AD21 | A1:5 | PCI_AD21 |
+| P0 | M13 | AD20 | A3:4 | PCI_AD20 |
+| P0 | M14 | AD22 | A1:4 | PCI_AD22 |
+| P0 | M15 | AD23 | A3:3 | PCI_AD23 |
+| P0 | M16 | CBE3# | A1:3 | PCI_C_BE3 |
+| P0 | M17 | IDSEL | A3:2 | PCI_IDSEL |
+| P0 | M18 | AD24 | A1:2 | PCI_AD24 |
+| P0 | M19 | AD25 | A3:1 | PCI_AD25 |
+| P0 | M20 | AD27 | A1:1 | PCI_AD27 |
+| P0 | M21 | AD26 | A3:0 | PCI_AD26 |
+| P0 | M22 | AD28 | A1:0 | PCI_AD28 |
+| P0 | M23 | AD29 | A2:7 | PCI_AD29 |
+| P0 | M24 | AD31 | A0:7 | PCI_AD31 |
+| P0 | M25 | AD30 | A2:6 | PCI_AD30 |
+| P0 | M26 | PME# | A0:6 | PCI_PME |
+| P0 | M27 | REQ# | A2:5 | PCI_REQ |
+| P0 | M28 | GNT# | A0:5 | PCI_GNT |
+| P0 | M29 | RST# | A2:4 | PCI_RST |
+| P0 | M30 | INTD# | A0:4 | PCI_INTD |
+| P0 | M31 | INTB# | A2:3 | PCI_INTB |
+| P0 | M32 | INTC# | A0:3 | PCI_INTC |
+| P0 | M33 | INTA# | A2:2 | PCI_INTA |
+| P0 | M34 | TDO | A0:2 | PCI_TDO |
+| P0 | M35 | TDI | A2:1 | PCI_TDI |
+| P0 | M36 | TMS | A0:1 | PCI_TMS |
+| P0 | M37 | TCK | A2:0 | PCI_TCK |
+| P0 | M38 | TRST# | A0:0 | PCI_TRST |
+| P1 | M7 | FRAME# | C3:7 | PCI_FRAME |
+| P1 | M8 | IRDY# | C1:7 | PCI_IRDY |
+| P1 | M9 | TRDY# | C3:6 | PCI_TRDY |
+| P1 | M10 | DEVSEL# | C1:6 | PCI_DEVSEL |
+| P1 | M11 | STOP# | C3:5 | PCI_STOP |
+| P1 | M12 | LOCK# | C1:5 | PCI_LOCK |
+| P1 | M13 | PERR# | C3:4 | PCI_PERR |
+| P1 | M14 | SERR# | C1:4 | PCI_SERR |
+| P1 | M15 | PAR | C3:3 | PCI_PAR |
+| P1 | M16 | AD15 | C1:3 | PCI_AD15 |
+| P1 | M17 | CBE1# | C3:2 | PCI_C_BE1 |
+| P1 | M18 | AD14 | C1:2 | PCI_AD14 |
+| P1 | M19 | AD13 | C3:1 | PCI_AD13 |
+| P1 | M20 | AD11 | C1:1 | PCI_AD11 |
+| P1 | M21 | AD12 | C3:0 | PCI_AD12 |
+| P1 | M22 | AD10 | C1:0 | PCI_AD10 |
+| P1 | M23 | AD9 | C2:7 | PCI_AD9 |
+| P1 | M24 | CBE0# | C0:7 | PCI_C_BE0 |
+| P1 | M25 | AD8 | C2:6 | PCI_AD8 |
+| P1 | M26 | AD7 | C0:6 | PCI_AD7 |
+| P1 | M27 | AD6 | C2:5 | PCI_AD6 |
+| P1 | M28 | AD4 | C0:5 | PCI_AD4 |
+| P1 | M29 | AD5 | C2:4 | PCI_AD5 |
+| P1 | M30 | AD3 | C0:4 | PCI_AD3 |
+| P1 | M31 | AD2 | C2:3 | PCI_AD2 |
+| P1 | M32 | AD0 | C0:3 | PCI_AD0 |
+| P1 | M33 | AD1 | C2:2 | PCI_AD1 |
+| P1 | M34 | REQ64# | C0:2 | PCI_REQ64 |
+| P1 | M35 | ACK64# | C2:1 | PCI_ACK64 |
 
-3. **Interrupt Signals**:
-   - Channel A1_4: PCI_INTA#
-   - Channel A1_5: PCI_INTB#
-   - Channel A1_6: PCI_INTC#
-   - Channel A1_7: PCI_INTD#
-
-4. **Arbitration Signals**:
-   - Channel A2_0: PCI_REQ0#
-   - Channel A2_1: PCI_REQ1#
-   - Channel A2_2: PCI_REQ2#
-   - ...
-   - Channel A2_7: PCI_GNT0#
-   - Channel A3_0: PCI_GNT1#
-   - Channel A3_1: PCI_GNT2#
-   - ...
-
-5. **Address/Data Signals (AD[0:31])**:
-   - Channel A4_0 through A7_7: PCI_AD0 through PCI_AD31
-
-6. **64-bit Extension Signals (Optional)**:
-   - Channel A8_0 through A11_7: PCI_AD32 through PCI_AD63
-   - Channel A12_0 through A12_3: PCI_C_BE4# through PCI_C_BE7#
-   - Channel A12_4: PCI_PAR64
+This is the 32-bit 5 V interposer. It does not carry AD32–63, C/BE4–7, or PAR64. Select 32-bit, 33 MHz for this board; REQ64# and ACK64# are captured for observation only.
 
 ### 5.2 Physical Connection Methods
 

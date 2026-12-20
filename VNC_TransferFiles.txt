@@ -1,0 +1,6 @@
+TLA:
+C:\Program Files\TLA 700\Supports\ISA
+C:\Program Files\TLA 700\Supports\PCI
+
+Local Project:
+G:\TLA700-CustomSupportPackages
